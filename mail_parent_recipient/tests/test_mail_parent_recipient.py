@@ -1,9 +1,12 @@
 # Copyright 2018-2022 Camptocamp
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
+from odoo.tests import tagged
+
 from odoo.addons.mail.tests.common import MailCommon
 
 
+@tagged("post_install", "-at_install")
 class TestMailTemplate(MailCommon):
     @classmethod
     def setUpClass(cls):
