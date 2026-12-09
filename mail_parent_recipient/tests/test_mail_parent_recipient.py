@@ -39,6 +39,7 @@ class TestMailTemplate(MailCommon):
             {
                 "model_id": cls.env["ir.model"]._get_id("res.partner"),
                 "name": "Parent recipient template",
+                "use_default_to": False,
                 "subject": "{{ object.name }}",
                 "body_html": "<p>Recipient test</p>",
             }
