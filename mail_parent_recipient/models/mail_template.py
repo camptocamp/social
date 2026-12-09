@@ -8,7 +8,8 @@ class MailTemplate(models.Model):
     _inherit = "mail.template"
 
     def _generate_template_recipients(
-        self, res_ids, render_fields, find_or_create_partners=False, render_results=None
+        self, res_ids, render_fields, allow_suggested=False,
+        find_or_create_partners=False, render_results=None
     ):
         """Use partner's parent email as recipient.
 
@@ -18,6 +19,7 @@ class MailTemplate(models.Model):
         results = super()._generate_template_recipients(
             res_ids,
             render_fields,
+            allow_suggested=allow_suggested,
             find_or_create_partners=find_or_create_partners,
             render_results=render_results,
         )
