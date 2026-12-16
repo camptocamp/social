@@ -21,7 +21,7 @@ class TestInvoiceRecipients(AccountTestInvoicingCommon):
         cls.child = cls.env["res.partner"].create(
             {"name": "Invoice contact", "parent_id": cls.parent.id, "email": False}
         )
-        cls.invoice = cls._create_invoice(partner_id=cls.child.id)
+        cls.invoice = cls._create_invoice(partner_id=cls.child.id, post=True)
         cls.template = cls.env["mail.template"].create(
             {
                 "name": "Invoice recipients",
